@@ -1,4 +1,38 @@
+# Model weights & training checkpoints (exceed GitHub 100 MB limit / intermediate artifacts)
 *.safetensors
+*.bin
+!task 3/final_model/training_args.bin
+checkpoint-*/
+tmp_eval/
+
+# Python & Jupyter caches
 __pycache__/
+*.pyc
 .ipynb_checkpoints/
-Original/.git
+
+# Old experiments, scratch notebooks & duplicate local runs
+Original/
+test/
+nlp.ipynb
+nlp_backup.ipynb
+/train_native_odia.py
+/train_native.log
+NLP/
+pankaj/
+Rushikesh/
+
+# Results directory (ignore heavy model dirs, keep only Task 2 test predictions)
+results/*
+!results/native_test_predictions.csv
+
+# Raw datasets & instructor course documents
+03_nli_groups_3_9_updated.jsonl
+fine_tune_with_native_odia_data/
+native_odia_fine_tune/
+OdiaEval.docx
+Native_Odia_Training.pptx
+OdiaEval_Report_and_Presentation_Guidelines.docx
+
+# Draft notes & presentation (kept local only)
+error_an.md
+OdiaEval_Presentation.md

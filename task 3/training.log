@@ -1,0 +1,91 @@
+============================================================
+Native Odia NLI Fine-tuning (IndicBERTv2 - Task 1 Settings)
+Mode: FULL TRAINING (3 epochs)
+============================================================
+CUDA available: True
+GPU: NVIDIA RTX 6000 Ada Generation
+GPU memory: 47.37 GB
+
+Loading Native Odia NLI dataset...
+Train size: 696, Validation size: 174, Test size: 264
+
+Loading tokenizer & model: ai4bharat/IndicBERTv2-MLM-only...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 39356.21it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: ai4bharat/IndicBERTv2-MLM-only
+Key                                        | Status     | 
+-------------------------------------------+------------+-
+cls.predictions.transform.dense.bias       | UNEXPECTED | 
+cls.seq_relationship.weight                | UNEXPECTED | 
+cls.predictions.decoder.weight             | UNEXPECTED | 
+cls.predictions.bias                       | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
+cls.predictions.transform.dense.weight     | UNEXPECTED | 
+cls.seq_relationship.bias                  | UNEXPECTED | 
+cls.predictions.decoder.bias               | UNEXPECTED | 
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
+classifier.bias                            | MISSING    | 
+classifier.weight                          | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+Tokenizing dataset...
+Map:   0%|          | 0/696 [00:00<?, ? examples/s]Map: 100%|██████████| 696/696 [00:00<00:00, 20616.94 examples/s]
+Map:   0%|          | 0/174 [00:00<?, ? examples/s]Map: 100%|██████████| 174/174 [00:00<00:00, 16790.73 examples/s]
+Map:   0%|          | 0/264 [00:00<?, ? examples/s]Map: 100%|██████████| 264/264 [00:00<00:00, 20891.20 examples/s]
+Metrics self-test passed: {'accuracy': 1.0, 'precision': 1.0, 'recall': 1.0, 'f1_weighted': 1.0, 'f1_macro': 1.0}
+
+============================================================
+STARTING TRAINING
+============================================================
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'pad_token_id': 3}.
+  0%|          | 0/33 [00:00<?, ?it/s]  3%|▎         | 1/33 [00:01<00:32,  1.03s/it]  9%|▉         | 3/33 [00:01<00:09,  3.25it/s] 15%|█▌        | 5/33 [00:01<00:05,  5.46it/s]                                              {'loss': '1.115', 'grad_norm': '1.518', 'learning_rate': '1.813e-05', 'epoch': '0.4545'}
+ 15%|█▌        | 5/33 [00:01<00:05,  5.46it/s] 21%|██        | 7/33 [00:01<00:03,  7.49it/s] 27%|██▋       | 9/33 [00:01<00:02,  9.27it/s]                                              {'loss': '1.101', 'grad_norm': '0.6719', 'learning_rate': '1.5e-05', 'epoch': '0.9091'}
+ 30%|███       | 10/33 [00:01<00:02,  9.27it/s] 33%|███▎      | 11/33 [00:01<00:02, 10.25it/s]
+  0%|          | 0/3 [00:00<?, ?it/s][A                                               
+                                     [A{'eval_loss': '1.097', 'eval_accuracy': '0.3448', 'eval_precision': '0.3326', 'eval_recall': '0.3448', 'eval_f1_weighted': '0.2311', 'eval_f1_macro': '0.2311', 'eval_runtime': '0.2059', 'eval_samples_per_second': '845', 'eval_steps_per_second': '14.57', 'epoch': '1'}
+ 33%|███▎      | 11/33 [00:01<00:02, 10.25it/s]
+100%|██████████| 3/3 [00:00<00:00, 38.60it/s][A
+                                             [A
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.77s/it][AWriting model shards: 100%|██████████| 1/1 [00:01<00:00,  1.77s/it]
+ 39%|███▉      | 13/33 [00:03<00:08,  2.24it/s] 45%|████▌     | 15/33 [00:04<00:05,  3.08it/s]                                               {'loss': '1.098', 'grad_norm': '0.8479', 'learning_rate': '1.188e-05', 'epoch': '1.364'}
+ 45%|████▌     | 15/33 [00:04<00:05,  3.08it/s] 52%|█████▏    | 17/33 [00:04<00:03,  4.12it/s] 58%|█████▊    | 19/33 [00:04<00:02,  5.35it/s]                                               {'loss': '1.101', 'grad_norm': '0.6681', 'learning_rate': '8.75e-06', 'epoch': '1.818'}
+ 61%|██████    | 20/33 [00:04<00:02,  5.35it/s] 64%|██████▎   | 21/33 [00:04<00:01,  6.66it/s]
+  0%|          | 0/3 [00:00<?, ?it/s][A                                               
+                                     [A{'eval_loss': '1.095', 'eval_accuracy': '0.3736', 'eval_precision': '0.4625', 'eval_recall': '0.3736', 'eval_f1_weighted': '0.2531', 'eval_f1_macro': '0.2531', 'eval_runtime': '0.2242', 'eval_samples_per_second': '776.1', 'eval_steps_per_second': '13.38', 'epoch': '2'}
+ 67%|██████▋   | 22/33 [00:04<00:01,  6.66it/s]
+100%|██████████| 3/3 [00:00<00:00, 34.57it/s][A
+                                             [A
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.62s/it][AWriting model shards: 100%|██████████| 1/1 [00:01<00:00,  1.62s/it]
+ 70%|██████▉   | 23/33 [00:06<00:04,  2.27it/s] 76%|███████▌  | 25/33 [00:06<00:02,  3.07it/s]                                               {'loss': '1.095', 'grad_norm': '1.776', 'learning_rate': '5.625e-06', 'epoch': '2.273'}
+ 76%|███████▌  | 25/33 [00:06<00:02,  3.07it/s] 82%|████████▏ | 27/33 [00:06<00:01,  4.05it/s] 88%|████████▊ | 29/33 [00:07<00:00,  5.20it/s]                                               {'loss': '1.091', 'grad_norm': '0.5394', 'learning_rate': '2.5e-06', 'epoch': '2.727'}
+ 91%|█████████ | 30/33 [00:07<00:00,  5.20it/s] 94%|█████████▍| 31/33 [00:07<00:00,  6.49it/s]100%|██████████| 33/33 [00:07<00:00,  7.54it/s]
+  0%|          | 0/3 [00:00<?, ?it/s][A                                               
+                                     [A{'eval_loss': '1.093', 'eval_accuracy': '0.3908', 'eval_precision': '0.5369', 'eval_recall': '0.3908', 'eval_f1_weighted': '0.2831', 'eval_f1_macro': '0.2831', 'eval_runtime': '0.2285', 'eval_samples_per_second': '761.4', 'eval_steps_per_second': '13.13', 'epoch': '3'}
+100%|██████████| 33/33 [00:07<00:00,  7.54it/s]
+100%|██████████| 3/3 [00:00<00:00, 34.10it/s][A
+                                             [A
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s][A
+Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.69s/it][AWriting model shards: 100%|██████████| 1/1 [00:01<00:00,  1.69s/it]
+                                               {'train_runtime': '9.623', 'train_samples_per_second': '217', 'train_steps_per_second': '3.429', 'train_loss': '1.1', 'epoch': '3'}
+100%|██████████| 33/33 [00:09<00:00,  7.54it/s]100%|██████████| 33/33 [00:09<00:00,  3.36it/s]
+
+============================================================
+VALIDATION RESULTS
+============================================================
+  0%|          | 0/3 [00:00<?, ?it/s]100%|██████████| 3/3 [00:00<00:00, 34.20it/s]
+{'eval_loss': 1.092852234840393, 'eval_accuracy': 0.39080459770114945, 'eval_precision': 0.5369198312236286, 'eval_recall': 0.39080459770114945, 'eval_f1_weighted': 0.2831455879842976, 'eval_f1_macro': 0.2831455879842977, 'eval_runtime': 0.2159, 'eval_samples_per_second': 805.791, 'eval_steps_per_second': 13.893, 'epoch': 3.0}
+
+============================================================
+TEST RESULTS (UNCHANGED NATIVE ODIA TEST SET)
+============================================================
+  0%|          | 0/5 [00:00<?, ?it/s]100%|██████████| 5/5 [00:00<00:00, 45.87it/s]
+{'test_loss': 1.095288872718811, 'test_accuracy': 0.3446969696969697, 'test_precision': 0.4567676767676767, 'test_recall': 0.3446969696969697, 'test_f1_weighted': 0.20924090154859387, 'test_f1_macro': 0.20924090154859387, 'test_runtime': 0.2339, 'test_samples_per_second': 1128.484, 'test_steps_per_second': 21.373}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.65s/it]Writing model shards: 100%|██████████| 1/1 [00:01<00:00,  1.65s/it]
+
+Final model saved to: ./results/native_odia_indicbertv2_task1_settings/final_model
+Test predictions saved to: ./results/native_odia_indicbertv2_task1_settings/native_test_predictions.csv
